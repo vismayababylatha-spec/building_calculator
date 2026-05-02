@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Building Quantity Calculator</title>
+</head>
+<body>
+
+    <h2>Building Quantity Calculator</h2>
+
+    <form action="/calculate" method="post">
+
+        <label>Length:</label><br>
+        <input type="number" step="any" name="length" required><br><br>
+
+        <label>Width:</label><br>
+        <input type="number" step="any" name="width" required><br><br>
+
+        <label>Height:</label><br>
+        <input type="number" step="any" name="height" required><br><br>
+
+        <label>Work Type:</label><br>
+        <select name="work_type" required>
+            <option value="concrete">Concrete</option>
+            <option value="plaster">Plaster</option>
+        </select><br><br>
+
+        <button type="submit">Calculate</button>
+
+    </form>
+
+    {% if volume %}
+        <h3>Volume: {{ volume }}</h3>
+        <h3>Cement: {{ cement }}</h3>
+        <h3>Sand: {{ sand }}</h3>
+        <h3>Aggregate: {{ aggregate }}</h3>
+    {% endif %}
+
+</body>
+</html>
